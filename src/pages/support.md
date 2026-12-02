@@ -47,7 +47,7 @@ Submit an issue to the repo for Adobe to address.
 
 <DiscoverBlock slots="link, text" width="25%"/>
 
-[Pull requests](https://github.com/AdobeDocs/analytics-2.0apis/pulls)
+[Pull requests](https://github.com/AdobeDocs/analytics-2.0-apis/pulls)
 
 View open pull requests for the repository.
 
