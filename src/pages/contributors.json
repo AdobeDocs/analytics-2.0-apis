@@ -172,7 +172,7 @@
         "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
-      "lastUpdated": "11/9/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/endpoints/calculatedmetrics/functions",
@@ -335,12 +335,11 @@
     {
       "page": "/guides/endpoints/data-repair/faq",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
-      "lastUpdated": "4/29/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/endpoints/data-repair/job",
@@ -407,7 +406,7 @@
         "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "5/9/2023"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/endpoints/date-ranges/parameters",
@@ -445,10 +444,10 @@
     {
       "page": "/guides/endpoints/livestream/",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/33764851?v=4",
-        "https://avatars.githubusercontent.com/u/29133525?v=4"
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "9/29/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/endpoints/livestream/clientcode",
@@ -768,10 +767,10 @@
     {
       "page": "/guides/oauth",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
-        "https://avatars.githubusercontent.com/u/29133525?v=4"
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "4/2/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/reportsuite",
@@ -811,19 +810,19 @@
     {
       "page": "/guides/use-cases/media-edge/",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
-        "https://avatars.githubusercontent.com/u/29133525?v=4"
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "4/2/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/use-cases/postman",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
-      "lastUpdated": "11/7/2023"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/guides/use-cases/python",
@@ -837,11 +836,12 @@
     {
       "page": "/support",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
-      "lastUpdated": "4/28/2026"
+      "lastUpdated": "12/2/2026"
     }
   ],
   ":type": "sheet"
