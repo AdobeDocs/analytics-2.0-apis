@@ -7,8 +7,8 @@ description: Media Edge API use cases include the following example scenarios.
 
 Media Edge API use cases include the following example scenarios:
 
-* [Two chapters separated by an ad break](https://developer-stage.adobe.com/analytics-apis/docs/2.0/guides/use-cases/media-edge/chapters-with-ad-timeline/)
-* [A Buffer State and a Pause](https://developer-stage.adobe.com/analytics-apis/docs/2.0/guides/use-cases/buffer-and-pause-timeline/)
+* [Two chapters separated by an ad break](#two-chapters-separated-by-an-ad-break)
+* [A Buffer State and a Pause](#a-buffer-state-and-a-pause)
 
 ## Two chapters separated by an ad break
 
