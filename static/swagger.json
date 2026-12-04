@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "description": "The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API. \n\n To view the API References for non-core Analytics 2.0 APIs, select the **API Reference** drop-down menu at the top of the page. \n\n Note: Adobe may add optional request and response members (name/value pairs) to existing API objects at any time and without notice or changes in versioning. Adobe recommends that you refer to the API documentation of any third-party tool you integrate with our APIs so that such additions are ignored in processing if not understood. If implemented properly, such additions are non-breaking changes for your implementation. Adobe will not remove parameters or add required parameters without first providing standard notification through release notes.",
+    "description": "The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API. \n\n All requests should include the `x-gw-ims-org-id` header, along with the `Authorization` and `x-api-key` headers. Set its value to the Organization ID copied from your AA API client integration. This applies to requests sent from your own API clients and from the **Try it** feature on this page. \n\n To view the API References for non-core Analytics 2.0 APIs, select the **API Reference** drop-down menu at the top of the page. \n\n Note: Adobe may add optional request and response members (name/value pairs) to existing API objects at any time and without notice or changes in versioning. Adobe recommends that you refer to the API documentation of any third-party tool you integrate with our APIs so that such additions are ignored in processing if not understood. If implemented properly, such additions are non-breaking changes for your implementation. Adobe will not remove parameters or add required parameters without first providing standard notification through release notes.",
     "title": "Adobe Analytics APIs",
     "version": "2.0"
   },
@@ -60,6 +60,15 @@
       "schema": {
         "type": "string"
       }
+    },
+    "x-gw-ims-org-id": {
+      "name": "x-gw-ims-org-id",
+      "in": "header",
+      "description": "The Organization ID copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/).",
+      "required": false,
+      "schema": {
+        "type": "string"
+      }
     }
   },
   "paths": {
@@ -87,6 +96,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "expansion",
@@ -232,6 +244,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "expansion",
             "in": "query",
             "description": "Comma-delimited list of additional annotation metadata fields to include on response.",
@@ -319,6 +334,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "expansion",
             "in": "query",
             "description": "Comma-delimited list of additional annotation metadata fields to include on response.",
@@ -400,6 +418,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "expansion",
@@ -494,6 +515,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "Annotation ID to update",
@@ -543,6 +567,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "rsids",
@@ -756,6 +783,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted Object containing key/value pairs for calculated metric creation.",
@@ -850,6 +880,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "locale",
             "in": "query",
             "description": "Locale",
@@ -901,6 +934,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -967,6 +1003,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "in": "body",
@@ -1040,6 +1079,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -1133,6 +1175,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -1246,6 +1291,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The calculated metric ID to be deleted",
@@ -1300,6 +1348,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "includeType",
@@ -1382,6 +1433,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted Share object containing key-value pairs that conform to the Share schema",
@@ -1443,6 +1497,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "in": "body",
@@ -1519,6 +1576,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "in": "body",
@@ -1604,6 +1664,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The share ID to return details for",
@@ -1655,6 +1718,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -1717,6 +1783,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "componentType",
             "in": "query",
             "description": "ComponentType to return",
@@ -1765,6 +1834,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "in": "body",
@@ -1828,6 +1900,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "limit",
             "in": "query",
             "description": "Number of results per page",
@@ -1887,6 +1962,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted array of Tag objects containing key-value pairs",
@@ -1937,6 +2015,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "componentIds",
@@ -2015,6 +2096,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "componentId",
             "in": "query",
             "description": "The componentId to operate on. Currently this is just the segmentId.",
@@ -2091,6 +2175,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted object containing key-value pairs that conform to the schema",
@@ -2145,6 +2232,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "Tag ID to be retrieved",
@@ -2191,6 +2281,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -2247,6 +2340,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "tagNames",
@@ -2320,6 +2416,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -2399,6 +2498,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -2489,6 +2591,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The DateRange id for which to retrieve information",
@@ -2538,6 +2643,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "includeType",
@@ -2666,6 +2774,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted Object containing date range keys/value pairs to be updated.",
@@ -2748,6 +2859,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "rsid",
@@ -2876,6 +2990,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The dimension ID. For example a valid id is a value like 'evar1'",
@@ -2972,6 +3089,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "rsid",
             "in": "query",
             "description": "ID of desired report suite",
@@ -3059,6 +3179,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -3149,6 +3272,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The Project id for which to retrieve information",
@@ -3216,6 +3342,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -3296,6 +3425,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The Project id for which to retrieve information",
@@ -3348,6 +3480,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "in": "body",
@@ -3407,6 +3542,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "includeType",
@@ -3532,6 +3670,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted Object containing project keys/value pairs to be updated.",
@@ -3608,6 +3749,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "required": false,
@@ -3667,6 +3811,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "required": false,
@@ -3721,6 +3868,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "rsid",
@@ -3871,6 +4021,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "rsids",
@@ -4057,6 +4210,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "in": "body",
             "name": "body",
             "description": "JSON-formatted Object containing key/value pairs for segment creation.",
@@ -4152,6 +4308,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "rsid",
             "in": "query",
             "description": "RSID to run the report against",
@@ -4208,6 +4367,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -4299,6 +4461,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "id",
@@ -4407,6 +4572,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "The segment ID to be deleted",
@@ -4460,6 +4628,9 @@
             "$ref": "#/parameters/x-api-key"
           },
           {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "limit",
             "in": "query",
             "description": "Number of results per page",
@@ -4503,6 +4674,11 @@
         "produces": [
           "application/json"
         ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
+          }
+        ],
         "responses": {
           "200": {
             "description": "successful operation",
@@ -4534,6 +4710,9 @@
           },
           {
             "$ref": "#/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/parameters/x-gw-ims-org-id"
           },
           {
             "name": "startDate",
