@@ -4,8 +4,8 @@
   "limit": 1,
   "data": [
     {
-      "header": "Discovery Get Credentials",
-      "description": "After copying your access token from Credentials above, paste it here to get your available companies and you can copy the GlobalCompanyId you want to use in requests below.",
+      "header": "Find your Global Company ID",
+      "description": "Copy and paste your access token here and select the \"Get Companies\" button to see your available company IDs. Then copy and paste those IDs into the \"globalCompanyId\" fields shown in the Try it section for each API endpoint.",
       "accessToken": {
         "label": "Access Token"
       },
