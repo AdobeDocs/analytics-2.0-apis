@@ -11,6 +11,15 @@ layout: none
 ---
 <GetCredential jsonDefinition="../credential/getcredential.json" />
 
+## Use the Try it panel to call API endpoints
+
+To call an endpoint from this page, first check that the **Get credentials** section above shows the organization you want to use. Then select **Try it** for any endpoint below, and fill in these required fields:
+
+1. `globalCompanyId`: Copy an ID from the **Find Global Company IDs** section below.
+2. `Authorization`: Type `Bearer`, a space, and then paste your access token. To get a token, select **Generate and copy token** in the **Get credentials** section.
+3. `x-api-key`: Paste the **Client ID** from **Credential details**.
+4. `x-gw-ims-org-id`: Paste the **Organization ID** from **Credential details**. It ends in `@AdobeOrg`.
+
 <Discovery-Interface />
 
 <RedoclyAPIBlock src="/analytics-apis/docs/2.0/swagger.json" scrollYOffset={64}/>
