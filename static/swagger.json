@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "description": "> **Important:** This page covers the core Analytics 2.0 APIs. Other Analytics 2.0 APIs, such as Data Feeds, Data Warehouse, and Report Suites, have their own references. To open them, select the **API Reference** drop-down menu at the top of the page. \n\n The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API.",
+    "description": "> **Important:** This page covers the core Analytics 2.0 APIs. Other Analytics 2.0 APIs, such as Data Feeds, Data Warehouse, and Report Suites, have their own references. To open them, select the **API Reference** drop-down menu at the top of the page. \n\n The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API. \n\n To learn which object members and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
     "title": "Adobe Analytics APIs",
     "version": "2.0"
   },
