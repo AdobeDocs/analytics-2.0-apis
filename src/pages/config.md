@@ -24,6 +24,7 @@
     - [Getting Started](guides/index.md)
         - [OAuth](guides/oauth.md)
         - [Migrating from 1.4](guides/migration.md)
+        - [API contract](guides/api-contract.md)
         - [FAQ](guides/faq.md)
     - [Endpoint guides](guides/endpoints/index.md)
         - [Annotations](guides/endpoints/annotations/index.md)
