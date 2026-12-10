@@ -1,7 +1,7 @@
 {
-  "total": 97,
+  "total": 98,
   "offset": 0,
-  "limit": 97,
+  "limit": 98,
   "data": [
     {
       "page": "/",
@@ -106,11 +106,11 @@
     {
       "page": "/config",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "9/29/2026"
+      "lastUpdated": "12/10/2026"
     },
     {
       "page": "/guides/",
@@ -121,6 +121,13 @@
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
       "lastUpdated": "4/16/2025"
+    },
+    {
+      "page": "/guides/api-contract",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4"
+      ],
+      "lastUpdated": "12/10/2026"
     },
     {
       "page": "/guides/endpoints/",
