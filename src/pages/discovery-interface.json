@@ -5,7 +5,7 @@
   "data": [
     {
       "header": "Find Global Company IDs",
-      "description": "Copy and paste your access token here and select the \"Get Companies\" button to see available company IDs. Then copy and paste an ID into a \"globalCompanyId\" field in the \"Try it\" section of any endpoint.",
+      "description": "Copy and paste your access token here and select the \"Get Companies\" button to see available company IDs. Then copy and paste an ID into a \"globalCompanyId\" field in the \"Try it\" panel of any endpoint.",
       "accessToken": {
         "label": "Access Token"
       },
