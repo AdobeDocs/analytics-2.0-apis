@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "description": "> **Important:** This page covers the core Analytics 2.0 APIs. Other Analytics 2.0 APIs, such as Data Feeds, Data Warehouse, and Report Suites, have their own references. To open them, select the **API Reference** drop-down menu at the top of the page. \n\n The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API. \n\n To learn which object members and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
+    "description": "> **Important:** This page covers the core Analytics 2.0 APIs. Other Analytics 2.0 APIs, such as Data Feeds, Data Warehouse, and Report Suites, have their own references. To open them, select the **API Reference** drop-down menu at the top of the page. \n\n The endpoints described here are routed through analytics.adobe.io. In order to use these endpoints you must create an oAuth client that is subscribed to access the Adobe Analytics Reporting API. \n\n To learn which endpoints, object members, and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
     "title": "Adobe Analytics APIs",
     "version": "2.0"
   },
@@ -64,7 +64,7 @@
     "x-gw-ims-org-id": {
       "name": "x-gw-ims-org-id",
       "in": "header",
-      "description": "The Organization ID copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/).",
+      "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/). Adobe plans to begin enforcing this header for existing integrations in a future release.",
       "required": true,
       "schema": {
         "type": "string"
@@ -4675,6 +4675,19 @@
           "application/json"
         ],
         "parameters": [
+          {
+            "name": "globalCompanyId",
+            "in": "path",
+            "description": "The Global Company ID for the Adobe Analytics organization",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/authorization"
+          },
+          {
+            "$ref": "#/parameters/x-api-key"
+          },
           {
             "$ref": "#/parameters/x-gw-ims-org-id"
           }
