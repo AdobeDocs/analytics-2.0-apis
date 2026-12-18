@@ -9,7 +9,7 @@ To map dimensions from Adobe Analytics to a Customer Journey Analytics data view
 
 1. In Customer Journey Analytics, create the dimensions that you want to be mapped from the existing Adobe Analytics dimensions.
 2. Collect the dimension ID information to be used in the mappings. If you have a `csv` file that defines your XDM schema for a data view, it may be helpful to reference it. You can also use the [GET dimensions](https://developer.adobe.com/cja-apis/docs/endpoints/dimensions/) endpoint to see a list of dimensions and their IDs for a data view.
-3. Create a `csv` file that contains the mappings for your dimensions. In the example template below, the **aaId** column contains the names of the dimensions to be mapped to CJA. The **cjaId** column contains example dimension IDs as shown for a data view in CJA. The **note** column contains any info helpful for explaining the dimension. This example shows four dimensions to be mapped. Yours may contain many more than this, and the limit is only set only by the number of evars you can create in Analytics.
+3. Create a `csv` file that contains the mappings for your dimensions. In the example template below, the **aaId** column contains the names of the dimensions to be mapped to CJA. The **cjaId** column contains example dimension IDs as shown for a data view in CJA. The **note** column contains any info helpful for explaining the dimension. This example shows four dimensions to be mapped. Yours may contain many more than this, and the limit is set only by the number of eVars you can create in Analytics.
 
     | aaId | cjaId | note |
     | --- | --- | --- |
@@ -28,10 +28,10 @@ The `aaId` label, as shown in the example mapping `csv` file above, has differen
 
 Use these endpoints to map dimensions to CJA within an XDM schema:
 
-* [POST dimensions mappings csv](#post-dimensions-mapping-csv): Create dimensions mappings with a `csv` file
-* [GET dimensions mappings csv](#get-dimensions-mapping-csv): Retrieve dimensions mappings with a `csv` file
-* [PUT dimensions mappings csv](#put-dimensions-mapping-csv): Update dimensions mappings with a `csv` file
-* [DELETE dimension mappings all](#delete-dimensions-mappings-all): Delete dimensions mappings
+* [POST dimensions mappings csv](#post-dimensions-mappings-csv): Create dimensions mappings with a `csv` file
+* [GET dimensions mappings csv](#get-dimensions-mappings-csv): Retrieve dimensions mappings with a `csv` file
+* [PUT dimensions mappings csv](#put-dimensions-mappings-csv): Update dimensions mappings with a `csv` file
+* [DELETE dimensions mappings all](#delete-dimensions-mappings-all): Delete all dimensions mappings
 
 ## POST dimensions mappings csv
 
@@ -53,8 +53,8 @@ curl -X 'POST' \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
-  -H "Content-Type: application/json" \
-  -F 'file=examplecsv'
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
+  -F 'file=@examplefile.csv'
 ```
 
 #### Response
@@ -69,19 +69,31 @@ curl -X 'POST' \
 
 ### Request example details
 
-The POST example above shows the `rsid` and `dataId` values as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters. The file `examplefilecsv` is included so that it is uploaded as the body of the request. This file should contain the dimensions mappings as described above in the example template.
+The POST example above shows the `rsid` and `dataId` values as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters. The file `examplefile.csv` is included so that it is uploaded as the body of the request. This file should contain the dimensions mappings as described above in the example template.
 
 ### Request parameters
 
-This endpoint includes request parameters described in previous sections.
+The following table describes the **POST dimensions mappings csv** request parameters:
+
+| Name | Required | Type | Description |
+| --- | --- | --- | --- |
+| `rsid` | required | string | The report suite ID in Analytics |
+| `dataId` | required | string | The data view ID in CJA |
+| `file` | required | file | The `csv` file that contains the dimensions mappings, uploaded as multipart form data |
 
 ### Response Parameters
 
-This endpoint includes response parameters described in previous sections.
+The following table describes the **POST dimensions mappings csv** response parameters:
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `result` | string | The result of the operation (success/failure/partialSuccess) |
+| `method` | string | The HTTP method used |
+| `message` | string | A message describing the result |
 
 ## GET dimensions mappings csv
 
-Use this endpoint to retrieve a `csv` file of dimensions mappings associated with a data view. You can also use this  endpoint to retrieve a `csv` file with dimensions filtered by dimension IDs. 
+Use this endpoint to retrieve a `csv` file of dimensions mappings associated with a data view. You can also use this endpoint to retrieve a `csv` file with dimensions filtered by dimension IDs. 
 
 `GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cjamigration/mapping/dimensions/csv`
 
@@ -98,7 +110,8 @@ curl -X 'GET' \
   "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cjamigration/mapping/dimensions/csv?rsid=examplersid&dataId=exampledv&dimensionIds=cja1%2C%20cja2%2C%20cja3" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
-  -H "Authorization: Bearer {ACCESS_TOKEN}"
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -116,16 +129,24 @@ curl -X 'GET' \
 
 The GET example above shows the following:
 
-* The  `rsid` and `dataId` values are included as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters. 
+* The `rsid` and `dataId` values are included as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters. 
 * The request includes a list of dimension mappings filtered for only the dimensions with IDs: `cja1`, `cja2`, and `cja3`.
 
 ### Request parameters
 
-This endpoint includes request parameters described in previous sections.
+The following table describes the **GET dimensions mappings csv** request parameters not previously described above:
+
+| Name | Required | Type | Description |
+| --- | --- | --- | --- |
+| `dimensionIds` | optional | string | A comma-separated list of CJA dimension IDs. When included, the response contains mappings for only these dimensions. |
 
 ### Response Parameters
 
-This endpoint includes response parameters described in previous sections.
+The following table describes the **GET dimensions mappings csv** response parameters not previously described above:
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `data` | string | The dimensions mappings in `csv` format |
 
 ## PUT dimensions mappings csv
 
@@ -146,8 +167,9 @@ curl -X 'PUT' \
   "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cjamigration/mapping/dimensions/csv?rsid=examplersid&dataId=exampledv" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
-  -H "Authorization: Bearer {ACCESS_TOKEN}"
-  -F 'file=examplecsv'
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
+  -F 'file=@examplefile.csv'
 ```
 
 #### Response
@@ -155,9 +177,9 @@ curl -X 'PUT' \
 ```json
 
 {
-      "cjaid": "cja.evar5",
+      "cjaId": "cja.evar5",
       "dataId": "exampledv",
-      "xdmMapped": "true",
+      "xdmMapped": true,
       "aaId": "evar5",
       "rsid": "examplersid",
       "xdmNotes": "organization"
@@ -169,12 +191,12 @@ curl -X 'PUT' \
 
 The PUT example above shows the following:
 
-* The  `rsid` and `dataId` values are included as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters.
-* The file updated `examplefilecsv` is included so that it is uploaded as the body of the request. This file should contain the dimensions mappings as described above in the example template.
+* The `rsid` and `dataId` values are included as `examplersid` and `exampledv` respectively in the URL of the cURL request. These values are added as query parameters.
+* The updated file `examplefile.csv` is included so that it is uploaded as the body of the request. This file should contain the dimensions mappings as described above in the example template.
 
 ### Response example details
 
-The successful PUT example above shows the updated values for the parameter associated with the request. Note that the `xdmMapped` parameter also includes a `true` value, indicating a successful mapping. 
+The successful PUT example above shows the updated values for the parameters associated with the request. Note that the `xdmMapped` parameter also includes a `true` value, indicating a successful mapping. 
 
 ### Request Parameters
 
@@ -182,7 +204,7 @@ This endpoint includes request parameters described in previous sections.
 
 ### Response Parameters
 
-The following table describes the PUT mapping dimensions response parameters not previously defined in other sections:
+The following table describes the **PUT dimensions mappings csv** response parameters not previously defined in other sections:
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -210,7 +232,8 @@ curl -X 'DELETE' \
   "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cjamigration/mapping/dimensions/all?rsid=examplersid&dataId=exampledv" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
-  -H "Authorization: Bearer {ACCESS_TOKEN}"
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -232,7 +255,7 @@ The DELETE example above shows the following:
 
 ### Request Parameters
 
-This endpoint includes request parameter described in previous sections. 
+This endpoint includes request parameters described in previous sections. 
 
 ## Status codes
 
