@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Adobe Analytics Data Sources API",
-    "description": "A service for managing and uploading data to Data Sources accounts.",
+    "description": "A service for managing and uploading data to Data Sources accounts.\n\n To learn which endpoints, object members, and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
     "version": "1.0"
   },
   "servers": [
@@ -46,6 +46,9 @@
             "$ref": "#/components/parameters/x-api-key"
           },
           {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "report_suite_id",
             "in": "path",
             "description": "The report suite ID to search for accounts",
@@ -69,15 +72,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       },
       "post": {
         "tags": [
@@ -101,6 +96,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -147,15 +145,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/datasources/account/{report_suite_id}/{data_source_id}": {
@@ -181,6 +171,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -212,15 +205,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       },
       "delete": {
         "tags": [
@@ -244,6 +229,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -275,15 +263,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/datasources/job/{report_suite_id}/{data_source_id}": {
@@ -309,6 +289,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -374,15 +357,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       },
       "post": {
         "tags": [
@@ -406,6 +381,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -449,15 +427,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/datasources/job/{report_suite_id}/{data_source_id}/{job_id}": {
@@ -483,6 +453,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "report_suite_id",
@@ -523,15 +496,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "global_company_id": []
-          },
-          {
-            "ims_user_token": []
-          }
-        ]
+        }
       }
     }
   },
@@ -646,19 +611,6 @@
         }
       }
     },
-    "securitySchemes": {
-      "global_company_id": {
-        "type": "apiKey",
-        "description": "An Adobe global company ID",
-        "name": "x-proxy-global-company-id",
-        "in": "header"
-      },
-      "ims_user_token": {
-        "type": "http",
-        "description": "An Adobe IMS user access token",
-        "scheme": "Bearer"
-      }
-    },
     "parameters": {
       "authorization": {
         "name": "Authorization",
@@ -672,7 +624,16 @@
       "x-api-key": {
         "name": "x-api-key",
         "in": "header",
-        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the CJA API](https://developer.adobe.com/cja-apis/docs/getting-started/).",
+        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/).",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-gw-ims-org-id": {
+        "name": "x-gw-ims-org-id",
+        "in": "header",
+        "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/). Adobe plans to begin enforcing this header for existing integrations in a future release.",
         "required": true,
         "schema": {
           "type": "string"
