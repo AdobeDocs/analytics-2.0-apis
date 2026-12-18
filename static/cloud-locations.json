@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Adobe Analytics Cloud Locations API",
-    "description": "Adobe Analytics Cloud Locations API",
+    "description": "Adobe Analytics Cloud Locations API\n\n To learn which endpoints, object members, and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
     "version": "v2"
   },
   "servers": [
@@ -28,6 +28,26 @@
         ],
         "summary": "Get S3 user arn for S3 role arn account type",
         "operationId": "getS3UserArn",
+        "parameters": [
+          {
+            "name": "globalCompanyId",
+            "in": "path",
+            "description": "The Global Company ID for the Adobe Analytics organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/authorization"
+          },
+          {
+            "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          }
+        ],
         "responses": {
           "400": {
             "description": "Unable to get S3 user arn",
@@ -48,12 +68,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/cloud_locations/analytics/exportlocations/account": {
@@ -78,6 +93,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "createdBy",
@@ -127,12 +145,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "post": {
         "tags": [
@@ -140,6 +153,26 @@
         ],
         "summary": "Create a new Cloud Locations Account",
         "operationId": "createAccount",
+        "parameters": [
+          {
+            "name": "globalCompanyId",
+            "in": "path",
+            "description": "The Global Company ID for the Adobe Analytics organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/authorization"
+          },
+          {
+            "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -169,12 +202,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/cloud_locations/analytics/exportlocations/account/{UUID}": {
@@ -199,6 +227,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -229,12 +260,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "put": {
         "tags": [
@@ -257,6 +283,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -296,12 +325,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "delete": {
         "tags": [
@@ -324,6 +348,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -354,12 +381,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/cloud_locations/analytics/exportlocations/location": {
@@ -384,6 +406,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "accountUuid",
@@ -430,12 +455,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "post": {
         "tags": [
@@ -443,6 +463,26 @@
         ],
         "summary": "Create a new Cloud Location",
         "operationId": "createLocation",
+        "parameters": [
+          {
+            "name": "globalCompanyId",
+            "in": "path",
+            "description": "The Global Company ID for the Adobe Analytics organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/authorization"
+          },
+          {
+            "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -472,12 +512,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       }
     },
     "/{globalCompanyId}/cloud_locations/analytics/exportlocations/location/{UUID}": {
@@ -502,6 +537,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -532,12 +570,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "put": {
         "tags": [
@@ -560,6 +593,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -599,12 +635,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       },
       "delete": {
         "tags": [
@@ -627,6 +658,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -657,12 +691,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "x-user-auth": []
-          }
-        ]
+        }
       }
     }
   },
@@ -927,14 +956,6 @@
         }
       }
     },
-    "securitySchemes": {
-      "x-user-auth": {
-        "type": "apiKey",
-        "description": "IMS user token",
-        "name": "x-user-auth",
-        "in": "header"
-      }
-    },
     "parameters": {
       "authorization": {
         "name": "Authorization",
@@ -948,7 +969,16 @@
       "x-api-key": {
         "name": "x-api-key",
         "in": "header",
-        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the CJA API](https://developer.adobe.com/cja-apis/docs/getting-started/).",
+        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/).",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-gw-ims-org-id": {
+        "name": "x-gw-ims-org-id",
+        "in": "header",
+        "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/). Adobe plans to begin enforcing this header for existing integrations in a future release.",
         "required": true,
         "schema": {
           "type": "string"
