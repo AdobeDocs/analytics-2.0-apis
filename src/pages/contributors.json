@@ -26,10 +26,11 @@
     {
       "page": "/apis/classification",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/cloud-locations",
@@ -42,43 +43,48 @@
     {
       "page": "/apis/component-migration",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/data-feeds",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/data-repair",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4",
         "https://avatars.githubusercontent.com/u/6012307?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/data-sources",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/data-warehouse",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/livestream",
@@ -93,15 +99,16 @@
       "avatars": [
         "https://avatars.githubusercontent.com/u/29133525?v=4"
       ],
-      "lastUpdated": "7/30/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/apis/report-suites",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4"
       ],
-      "lastUpdated": "4/7/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/config",
@@ -273,29 +280,29 @@
     {
       "page": "/guides/endpoints/compmigration/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/29133525?v=4",
         "https://avatars.githubusercontent.com/u/33764851?v=4",
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
-        "https://avatars.githubusercontent.com/u/29133525?v=4"
+        "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "9/29/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/guides/endpoints/compmigration/mapdimension",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/38258884?v=4"
       ],
-      "lastUpdated": "4/6/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/guides/endpoints/compmigration/mapmetric",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/29133525?v=4",
+        "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/38258884?v=4"
       ],
-      "lastUpdated": "4/6/2026"
+      "lastUpdated": "12/18/2026"
     },
     {
       "page": "/guides/endpoints/componentmetadata/",
