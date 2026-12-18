@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Adobe Analytics Data Warehouse API",
-    "description": "Adobe Analytics Data Warehouse API 2.0 \n\n Note: Adobe may add optional request and response members (name/value pairs) to existing API objects at any time and without notice or changes in versioning. Adobe recommends that you refer to the API documentation of any third-party tool you integrate with our APIs so that such additions are ignored in processing if not understood. If implemented properly, such additions are non-breaking changes for your implementation. Adobe will not remove parameters or add required parameters without first providing standard notification through release notes.",
+    "description": "Adobe Analytics Data Warehouse API 2.0 \n\n To learn which endpoints, object members, and parameters Adobe supports and how Adobe changes the APIs over time, see the [Analytics 2.0 API contract](https://developer.adobe.com/analytics-apis/docs/2.0/guides/api-contract).",
     "version": "v2"
   },
   "servers": [
@@ -43,6 +43,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -99,6 +102,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -165,6 +171,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "scheduledRequestUUID",
@@ -283,6 +292,9 @@
             "$ref": "#/components/parameters/x-api-key"
           },
           {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "rsid",
             "in": "query",
             "description": "A report suite identifier.",
@@ -399,6 +411,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           }
         ],
         "requestBody": {
@@ -458,6 +473,9 @@
             "$ref": "#/components/parameters/x-api-key"
           },
           {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
+          },
+          {
             "name": "UUID",
             "in": "path",
             "description": "The schedule request ID",
@@ -512,6 +530,9 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "$ref": "#/components/parameters/x-gw-ims-org-id"
           },
           {
             "name": "UUID",
@@ -1226,7 +1247,16 @@
       "x-api-key": {
         "name": "x-api-key",
         "in": "header",
-        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the CJA API](https://developer.adobe.com/cja-apis/docs/getting-started/).",
+        "description": "The API key copied from your AA API client integration. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/).",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-gw-ims-org-id": {
+        "name": "x-gw-ims-org-id",
+        "in": "header",
+        "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/). Adobe plans to begin enforcing this header for existing integrations in a future release.",
         "required": true,
         "schema": {
           "type": "string"
