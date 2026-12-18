@@ -27,7 +27,7 @@ Both the Adobe cloud accounts API and the Locations API have a `UUID` identifier
 
 Use this endpoint to retrieve all cloud Locations for a specified organization.
 
-`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location`
+`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location`
 
 ### Request and Response Examples
 
@@ -35,10 +35,11 @@ Use this endpoint to retrieve all cloud Locations for a specified organization.
 
 ```curl
 curl -X 'GET' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -104,7 +105,7 @@ The following table describes the GET Locations response parameters:
 
 Use this endpoint to create a new cloud Location.
 
-`POST https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location`
+`POST https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location`
 
 ### Request and Response Examples
 
@@ -112,10 +113,11 @@ Use this endpoint to create a new cloud Location.
 
 ```curl
 curl -X 'POST' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
   -d '{
     "type": "s3",
     "accountUuid": "11111111-e89b-12d3-a456-426611111111",
@@ -189,7 +191,7 @@ The following table describes the Create Location response parameters:
 
 Use this endpoint to retrieve a specific cloud Location.
 
-`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/{UUID}`
+`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/{UUID}`
 
 ### Request and Response Examples
 
@@ -197,10 +199,11 @@ Use this endpoint to retrieve a specific cloud Location.
 
 ```curl
 curl -X 'GET' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/11111111-e89b-12d3-a456-426611111111" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/11111111-e89b-12d3-a456-426611111111" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -258,7 +261,7 @@ The following table describes the GET Location by UUID response parameters:
 
 Use this endpoint to update a specific cloud Location.
 
-`PUT https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/{UUID}`
+`PUT https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/{UUID}`
 
 ### Request and Response Examples
 
@@ -266,10 +269,11 @@ Use this endpoint to update a specific cloud Location.
 
 ```curl
 curl -X 'PUT' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/1111111-e89b-12d3-a456-426611111111" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/1111111-e89b-12d3-a456-426611111111" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
   -d '{
     "type": "s3",
     "accountUuid": "11111111-e89b-12d3-a456-426611111111",
@@ -345,7 +349,7 @@ The following table describes the Update Location response parameters:
 
 Use this endpoint to delete a specific cloud Location.
 
-`DELETE https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/{UUID}`
+`DELETE https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/{UUID}`
 
 ### Request and Response Examples
 
@@ -353,10 +357,11 @@ Use this endpoint to delete a specific cloud Location.
 
 ```curl
 curl -X 'DELETE' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/location/11111111-e89b-12d3-a456-426611111111" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/location/11111111-e89b-12d3-a456-426611111111" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
