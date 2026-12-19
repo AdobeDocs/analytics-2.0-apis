@@ -1380,7 +1380,7 @@
       "x-gw-ims-org-id": {
         "name": "x-gw-ims-org-id",
         "in": "header",
-        "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/). Adobe plans to begin enforcing this header for existing integrations in a future release.",
+        "description": "The Organization ID copied from your AA API client integration. It ends in `@AdobeOrg` and must belong to the organization that owns the company in `globalCompanyId`. For more information on how to obtain this value, see [Getting started with the Analytics API](https://developer.adobe.com/analytics-apis/docs/2.0/guides/#organization-id). Adobe plans to begin enforcing this header for existing integrations in a future release.",
         "required": true,
         "schema": {
           "type": "string"
