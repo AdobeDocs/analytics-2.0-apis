@@ -21,7 +21,7 @@
     }
   ],
   "paths": {
-    "/{globalCompanyId}/cloud_locations/exportlocations/account/cloudAccount/s3_role_arn": {
+    "/{globalCompanyId}/cloud_locations/analytics/exportlocations/account/cloudAccount/s3_role_arn": {
       "get": {
         "tags": [
           "Analytics Cloud Locations Account API"

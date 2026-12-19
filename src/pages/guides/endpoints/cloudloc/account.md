@@ -39,7 +39,7 @@ Each account type has its own set of key/value pairs or parameters for the `acco
 
 Use this endpoint to retrieve all cloud accounts information that you have created or that have been shared with you in your organization.
 
-`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account`
+`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account`
 
 ### Request and Response Examples
 
@@ -49,10 +49,11 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'GET' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
-  -H "Authorization: Bearer {ACCESS_TOKEN}"
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -254,7 +255,7 @@ The following table describes the GET accounts response parameters:
 
 Use this endpoint to create a new cloud API account. 
 
-`POST https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account`
+`POST https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account`
 
 ### Request and Response Examples
 
@@ -264,9 +265,10 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'POST' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "email",
@@ -336,7 +338,7 @@ The following table describes theCcreate account response parameters:
 
 Use this endpoint to retrieve information for a specific cloud API Account.
 
-`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}`
+`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}`
 
 ### Request and Response Examples
 
@@ -346,10 +348,11 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'GET' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -386,7 +389,7 @@ This endpoint contains parameters described in prevoius sections.
 
 Use this endpoint to update a specific cloud API Account.
 
-`PUT https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}`
+`PUT https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}`
 
 ### Request and Response Examples
 
@@ -396,10 +399,11 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'PUT' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}" \
   -d '{
     "type": "s3",
     "accountProperties": 
@@ -455,7 +459,7 @@ The response parameters for this example are already described in previous secti
 
 Use this endpoint to delete a specific cloud API account.
 
-`DELETE https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}`
+`DELETE https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}`
 
 ### Request and Response Examples
 
@@ -465,10 +469,11 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'DELETE' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/{UUID}" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/{UUID}" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
@@ -493,7 +498,7 @@ An s3 Role ARN (Amazon Resource Name) is a unique identifier for an IAM role tha
 
 Use this endpoint to retrieve information for a specific Analytics s3 role arn cloud API Account.
 
-`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/cloudAccount/s3_role_arn`
+`GET https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/cloudAccount/s3_role_arn`
 
 ### Request and Response Examples
 
@@ -503,10 +508,11 @@ Click the **Request** tab in the following example to see a cURL request for thi
 
 ```sh
 curl -X 'GET' \
-  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/export_locations/analytics/exportlocations/account/cloudAccount/s3_role_arn" \
+  "https://analytics.adobe.io/api/{GLOBAL_COMPANY_ID}/cloud_locations/analytics/exportlocations/account/cloudAccount/s3_role_arn" \
   -H "accept: application/json" \
   -H "x-api-key: {CLIENT_ID}" \
   -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-gw-ims-org-id: {IMS_ORG_ID}"
 ```
 
 #### Response
