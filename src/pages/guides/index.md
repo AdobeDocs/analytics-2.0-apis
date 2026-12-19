@@ -9,6 +9,7 @@ There are several steps to take before using the Analytics APIs.
 * **Permissions**: Configure permissions for the developer in the Adobe Admin Console.
 * **API Client**: Create a client configuration in the Adobe Developer Console.
 * **Authentication**: Obtain the necessary credentials to send data to Adobe.
+* **Organization ID**: Find the Organization ID to include in your requests.
 
 ## Permissions
 
@@ -51,3 +52,67 @@ JWT authentication is deprecated and will only be supported until January 1, 202
 Choose your desired authentication method, and complete the remaining steps to finish the API client wizard.
 
 To refresh authentication tokens, see the [Authentication Guide](https://developer.adobe.com/developer-console/docs/guides/authentication/).
+
+## Organization ID
+
+Include your Organization ID in the `x-gw-ims-org-id` header of every request to the Analytics 2.0 APIs. The Organization ID identifies the Adobe organization that owns your Analytics company, and it ends in `@AdobeOrg`.
+
+You can find your Organization ID in these places:
+
+* **Get credentials**: On any Analytics 2.0 API Reference page, sign in and create or select a credential in the **Get credentials** section. **Credential details** shows the **Organization ID (x-gw-ims-org-id)**.
+* **Adobe Developer Console**: In [Adobe Developer Console](https://developer.adobe.com/console), open your project and select its OAuth Server-to-Server credential. The credential details include the **Organization ID**.
+* **Discovery API**: The [Discovery API](endpoints/discovery.md) returns the Organization ID of each organization that you belong to.
+
+### If you belong to more than one organization
+
+Each Analytics company belongs to one organization. To find the Organization ID for a company, call the Discovery API. The response groups your companies by organization. Find the `globalCompanyId` of the company, and use the `imsOrgId` that it is listed under.
+
+<CodeBlock slots="heading, code" repeat="2" languages="CURL,JSON"/>
+
+#### Request
+
+```sh
+curl -X GET "https://analytics.adobe.io/discovery/me" \
+  -H "accept: application/json" \
+  -H "x-api-key: {CLIENT_ID}" \
+  -H "Authorization: Bearer {ACCESS_TOKEN}"
+```
+
+#### Response
+
+```json
+{
+  "imsUserId": "ExampleUser@AdobeID",
+  "imsOrgs": [
+    {
+      "imsOrgId": "ExampleOrg1@AdobeOrg",
+      "companies": [
+        {
+          "globalCompanyId": "ExampleCompanyID1",
+          "companyName": "ExampleCompany1",
+          "apiRateLimitPolicy": "aa_api_tier10_tp"
+        }
+      ]
+    },
+    {
+      "imsOrgId": "ExampleOrg2@AdobeOrg",
+      "companies": [
+        {
+          "globalCompanyId": "ExampleCompanyID2",
+          "companyName": "ExampleCompany2",
+          "apiRateLimitPolicy": "aa_api_tier10_tp"
+        }
+      ]
+    }
+  ]
+}
+```
+
+In this example, the two companies belong to different organizations. Use the Organization ID that matches the company in your request:
+
+| Company (`globalCompanyId`) | Organization ID (`x-gw-ims-org-id`) |
+| --- | --- |
+| `ExampleCompanyID1` | `ExampleOrg1@AdobeOrg` |
+| `ExampleCompanyID2` | `ExampleOrg2@AdobeOrg` |
+
+The **Find Global Company IDs** section on the API Reference pages lists the companies from all of your organizations, but it does not show which organization owns each company.
